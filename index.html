@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADDAM: FOR GAMERS — Mirror your World in Seconds</title>
+  <meta name="description" content="ADDAM: FOR GAMERS — Ultra-low latency iOS and Android screen mirroring to Windows over USB or Wi-Fi with audio and direct OBS Studio capture. Zero watermarks, free forever." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Telugu:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated 3D Logo Intro Splash -->
+  <div class="splash-screen" id="splash-screen" aria-hidden="true">
+    <div class="splash-inner">
+      <svg class="splash-logo" width="96" height="82" viewBox="0 0 64 54" fill="none">
+        <defs>
+          <linearGradient id="prismL" x1="0" y1="0" x2="32" y2="54" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38BDF8"/>
+            <stop offset="55%" stop-color="#0088FF"/>
+            <stop offset="100%" stop-color="#0044B3"/>
+          </linearGradient>
+          <linearGradient id="prismR" x1="64" y1="0" x2="32" y2="54" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#A5F3FC"/>
+            <stop offset="50%" stop-color="#00A2FF"/>
+            <stop offset="100%" stop-color="#0052CC"/>
+          </linearGradient>
+          <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="30" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M4 6 L30 27 L4 48 Z" fill="url(#prismL)"/>
+        <path d="M60 6 L34 27 L60 48 Z" fill="url(#prismR)"/>
+        <path d="M4 6 L30 27 L17 20 Z" fill="url(#gloss)"/>
+        <path d="M60 6 L34 27 L47 20 Z" fill="url(#gloss)"/>
+      </svg>
+      <div class="splash-title">ADDAM <span>FOR GAMERS</span></div>
+      <div class="splash-bar"><span></span></div>
+    </div>
+  </div>
+
+  <div class="ambient-glow ambient-top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-mid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-logo logo-3d" width="30" height="26" viewBox="0 0 64 54" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="navL" x1="0" y1="0" x2="32" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="100%" stop-color="#0055DD"/>
+            </linearGradient>
+            <linearGradient id="navR" x1="64" y1="0" x2="32" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7DD3FC"/>
+              <stop offset="100%" stop-color="#0077FF"/>
+            </linearGradient>
+          </defs>
+          <path d="M4 6 L30 27 L4 48 Z" fill="url(#navL)"/>
+          <path d="M60 6 L34 27 L60 48 Z" fill="url(#navR)"/>
+          <path d="M4 6 L30 27 L17 20 Z" fill="#fff" fill-opacity="0.45"/>
+        </svg>
+        <span class="brand-text">ADDAM <span class="brand-accent">FOR GAMERS</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#preview">Desktop App</a>
+        <a href="#download">Download</a>
+        <a href="#help">Help Centre</a>
+        <a href="#obs">OBS Studio</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="live-chip mono" id="server-chip"><span class="dot-amber" id="server-dot"></span><span id="server-label">Preview</span></span>
+        <button class="btn-account" id="btn-open-signin" type="button">Account</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero container">
+      <span class="eyebrow">ADDAM: FOR GAMERS</span>
+      <h1>Mirror your <span class="blue">World</span><br />in <span class="blue">Seconds.</span></h1>
+      <p class="hero-sub">
+        Mirror your iPhone or Android screen to Windows over USB or Wi-Fi with internal game audio — built for esports players, streamers, and OBS Studio.
+      </p>
+
+      <div class="hero-ctas">
+        <a class="btn btn-blue" href="#download">Download for Windows</a>
+        <a class="btn btn-dark" href="#help">Setup Guide</a>
+      </div>
+
+      <p class="hero-note">100% Free · Zero Watermark · No Subscription Required</p>
+
+      <div class="chip-grid">
+        <div class="feature-chip">
+          <span class="chip-icon">⇄</span>
+          <span>Wired Mirroring</span>
+        </div>
+        <div class="feature-chip">
+          <span class="chip-icon">⌁</span>
+          <span>Wireless Mirroring</span>
+        </div>
+        <div class="feature-chip">
+          <span class="chip-icon">⚡</span>
+          <span>Ultra-Low Latency</span>
+        </div>
+        <div class="feature-chip">
+          <span class="chip-icon">▣</span>
+          <span>Up to 2K 120 FPS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- WINDOWS APP INTERACTIVE MOCKUP -->
+    <section class="container section" id="preview">
+      <div class="app-window">
+        <div class="app-win-bar">
+          <div class="app-win-brand">
+            <svg width="18" height="15" viewBox="0 0 26 22" fill="none" aria-hidden="true">
+              <path d="M1 3L12 11L1 19V3Z" fill="#0099FF"/>
+              <path d="M25 3L14 11L25 19V3Z" fill="#38BDF8"/>
+            </svg>
+            <span>ADDAM <strong>FOR GAMERS</strong></span>
+          </div>
+          <div class="app-win-controls mono">
+            <span>Windows Desktop</span>
+            <span class="win-btn">—</span>
+            <span class="win-btn">□</span>
+            <span class="win-btn">×</span>
+          </div>
+        </div>
+
+        <div class="app-win-body">
+          <h2>Mirror Screen in <span class="blue">Seconds</span></h2>
+          <p class="app-win-sub">from iOS or Android to Windows with Ultra-Low Latency</p>
+          <span class="pick-label">Pick a mode to begin:</span>
+
+          <div class="mode-cards">
+            <button class="mode-card active" data-help-os="ios" data-help-conn="usb" type="button">
+              <span class="mc-os">iOS</span>
+              <span class="mc-icon" aria-hidden="true">▯ ⟶ ▭</span>
+              <strong>Wired</strong>
+              <small>USB cable</small>
+              <span class="mc-status"><span class="dot-green"></span> Ready · Connect</span>
+            </button>
+
+            <button class="mode-card" data-help-os="ios" data-help-conn="wifi" type="button">
+              <span class="mc-os">iOS</span>
+              <span class="mc-icon" aria-hidden="true">▯ ⌁ ▭</span>
+              <strong>Wireless</strong>
+              <small>over Wi-Fi</small>
+              <span class="mc-status"><span class="dot-green"></span> Ready · Connect</span>
+            </button>
+
+            <button class="mode-card" data-help-os="android" data-help-conn="usb" type="button">
+              <span class="mc-os">Android</span>
+              <span class="mc-icon" aria-hidden="true">▯ ⟶ ▭</span>
+              <strong>Wired</strong>
+              <small>USB cable</small>
+              <span class="mc-status"><span class="dot-green"></span> Ready · Connect</span>
+            </button>
+
+            <button class="mode-card" data-help-os="android" data-help-conn="wifi" type="button">
+              <span class="mc-os">Android</span>
+              <span class="mc-icon" aria-hidden="true">▯ ⌁ ▭</span>
+              <strong>Wireless</strong>
+              <small>over Wi-Fi</small>
+              <span class="mc-status"><span class="dot-green"></span> Ready · Connect</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="app-win-foot">
+          <span><span class="dot-green"></span> Pick your phone above — ready to mirror</span>
+          <a class="link-blue" href="#help">Open step-by-step instructions →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPORTS PLAYERS SHOWCASE -->
+    <section class="container section split-hero">
+      <div class="split-copy">
+        <h2>ADDAM <span class="blue">Mirror</span><br />is built for</h2>
+        <span class="badge-blue">Esports Players</span>
+        <p>Game on your phone, mirror on the big screen — every frame at full speed, zero capture card, zero watermark.</p>
+        <div class="ticker-row">
+          <span>No capture card</span>
+          <span class="ticker-dot">•</span>
+          <span>No watermark</span>
+          <span class="ticker-dot">•</span>
+          <span>Direct OBS output</span>
+        </div>
+      </div>
+      <div class="split-media">
+        <img src="assets/esports-hero.jpg" alt="Esports gamer playing mobile battle royale game mirrored live over USB to PC monitor" />
+      </div>
+    </section>
+
+    <!-- SCROLLING MARQUEE STRIP -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>No Elgato Needed</span><span class="m-dot">✦</span>
+        <span>No Capture Card</span><span class="m-dot">✦</span>
+        <span>Up to 4K 120 FPS</span><span class="m-dot">✦</span>
+        <span>Zero Watermark</span><span class="m-dot">✦</span>
+        <span>Internal Game Audio</span><span class="m-dot">✦</span>
+        <span>Direct OBS Capture</span><span class="m-dot">✦</span>
+        <span>iOS &amp; Android Ready</span><span class="m-dot">✦</span>
+        <span>No Elgato Needed</span><span class="m-dot">✦</span>
+        <span>No Capture Card</span><span class="m-dot">✦</span>
+        <span>Up to 4K 120 FPS</span><span class="m-dot">✦</span>
+        <span>Zero Watermark</span><span class="m-dot">✦</span>
+        <span>Internal Game Audio</span><span class="m-dot">✦</span>
+        <span>Direct OBS Capture</span><span class="m-dot">✦</span>
+        <span>iOS &amp; Android Ready</span><span class="m-dot">✦</span>
+      </div>
+    </div>
+
+    <!-- 3D VISUAL SHOWCASE: STREAM WITHOUT ELGATO / CAPTURE CARD -->
+    <section class="container section">
+      <div class="center-head">
+        <span class="eyebrow">3D STUDIO EXPERIENCE</span>
+        <h2>Stream easily <span class="blue">without Elgato</span> or capture card.</h2>
+        <p>Plug in a simple USB cable or pair over 5 GHz Wi-Fi — crystal-clear vertical &amp; horizontal gaming with zero cropping.</p>
+      </div>
+      <div class="showcase-3d-grid">
+        <article class="showcase-3d-card">
+          <div class="showcase-img-wrap">
+            <img src="assets/no-elgato-3d.jpg" alt="3D render showing smartphone connected to PC monitor via glowing electric blue USB beam — no capture card needed" loading="lazy" />
+          </div>
+          <div class="showcase-3d-copy">
+            <h3>No Elgato. No Capture Card.</h3>
+            <p>Direct USB data cable mirroring up to <strong>2K / 4K</strong> with adjustable <strong>4–50 Mbps bitrate slider</strong>, internal game audio, and zero cursor interference inside OBS.</p>
+          </div>
+        </article>
+        <article class="showcase-3d-card">
+          <div class="showcase-img-wrap">
+            <img src="assets/wireless-3d.jpg" alt="3D render showing smartphone and translucent PC monitor linked with glowing wireless wave rings" loading="lazy" />
+          </div>
+          <div class="showcase-3d-copy">
+            <h3>Wireless 5 GHz QR Mirroring</h3>
+            <p>Scan the QR code from the <strong>ADDAM Android APK</strong> or use built-in iOS AirPlay — zero cables, direct local Wi-Fi, zero cloud lag.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="container section" id="features">
+      <div class="center-head">
+        <h2>Everything you need.</h2>
+        <p>Crisp mirroring up to 2K and 120 FPS, audio and video in sync — over a USB cable or Wi-Fi.</p>
+      </div>
+      <div class="grid-4">
+        <article class="card">
+          <div class="card-icon">⇅</div>
+          <h3>Plug &amp; Play</h3>
+          <p>Connect your iPhone, iPad, or Android via USB cable and mirror straight to Windows in seconds.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">✦</div>
+          <h3>Zero Watermark</h3>
+          <p>Unlike paid apps that lock clean video behind subscriptions, ADDAM gives clean output free forever.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">◎</div>
+          <h3>Direct OBS Capture</h3>
+          <p>Borderless output window plus 1-click OBS WebSocket v5 integration to add scenes automatically.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">♪</div>
+          <h3>Internal Game Audio</h3>
+          <p>Stream clear in-game sound over USB or Wi-Fi straight to your PC headphones and OBS stream.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HELP CENTRE (MATCHING REFERENCE SCREENSHOTS) -->
+    <section class="container section" id="help">
+      <div class="center-head">
+        <span class="eyebrow">HELP CENTRE</span>
+        <h2>Get your phone <span class="blue">on the screen.</span></h2>
+        <p>Pick your phone and how you're connecting. Follow the exact steps below — no iOS app required for wired mirroring.</p>
+      </div>
+
+      <div class="help-toggles">
+        <div class="toggle-group" role="tablist" aria-label="Phone OS">
+          <button class="pill-btn active" data-os="ios" type="button">iPhone / iPad</button>
+          <button class="pill-btn" data-os="android" type="button">Android</button>
+        </div>
+        <div class="toggle-group" role="tablist" aria-label="Connection type">
+          <button class="pill-btn active" data-conn="usb" type="button">USB cable</button>
+          <button class="pill-btn" data-conn="wifi" type="button">Wi-Fi</button>
+        </div>
+      </div>
+
+      <div class="help-card">
+        <div class="brand-picker" id="android-brand-box" hidden>
+          <label for="android-brand-select">Your phone brand</label>
+          <select id="android-brand-select">
+            <option value="samsung">Samsung</option>
+            <option value="oneplus">OnePlus</option>
+            <option value="xiaomi">Xiaomi / Redmi / POCO</option>
+            <option value="realme">Realme / OPPO</option>
+            <option value="vivo">Vivo / iQOO</option>
+            <option value="pixel">Google Pixel / Stock</option>
+          </select>
+          <p class="brand-tip" id="brand-tip"></p>
+        </div>
+
+        <h3 id="help-title">iPhone over USB</h3>
+        <p class="help-sub" id="help-subtitle">Nothing to install on the iPhone. Three steps, in this order.</p>
+
+        <ol class="step-cards" id="help-steps"></ol>
+
+        <div class="live-banner">
+          <strong>You're live.</strong> <span id="help-live-note">Your phone appears on the PC with audio — ready to record or send to OBS.</span>
+        </div>
+
+        <h4 class="trouble-title" id="trouble-heading">iPhone won't connect over USB?</h4>
+        <div class="accordion" id="trouble-accordion"></div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD & SYSTEM REQUIREMENTS (MATCHING ATTACHED SCREENSHOT) -->
+    <section class="container section" id="download">
+      <div class="center-head">
+        <h2>Get <span class="blue">ADDAM.</span></h2>
+        <p>Pick your platform. Zero watermark, zero subscription — wired and wireless mirroring up to 2K 120 FPS on Android, 60 FPS on iPhone.</p>
+      </div>
+
+      <div class="dl-toggle-wrap">
+        <div class="toggle-group" role="tablist" aria-label="ADDAM edition">
+          <button class="pill-btn active" data-edition="mirror" type="button">ADDAM Mirror</button>
+          <button class="pill-btn" data-edition="studio" type="button">ADDAM Studio</button>
+        </div>
+      </div>
+
+      <div class="dl-grid">
+        <article class="dl-card">
+          <div class="dl-icon win-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M2 3.5L10.5 2.3V11H2V3.5ZM11.5 2.1L22 0.7V11H11.5V2.1ZM2 12H10.5V20.7L2 19.5V12ZM11.5 12H22V22.3L11.5 20.9V12Z"/></svg>
+          </div>
+          <h3>Windows</h3>
+          <p id="dl-win-desc">The full ADDAM desktop app — standalone installer (<code>ADDAM-Setup-1.0.0.exe</code>) for Windows 10 and 11 with Android USB, iOS wired USB, AirPlay &amp; OBS WebSocket.</p>
+          <a class="btn btn-blue full" href="downloads/ADDAM-Setup-1.0.0.exe" id="dl-win-btn">Download for Windows (.exe)</a>
+          <small class="dl-note">Free &amp; watermark-free. Build installer with <code>build-windows-exe.bat</code>.</small>
+        </article>
+
+        <article class="dl-card">
+          <div class="dl-icon android-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+          </div>
+          <h3>Android</h3>
+          <p>Install <strong>ADDAM-for-Gamers.apk</strong> on your Android phone for USB mode, Wi-Fi QR scanner, 6-digit pairing, Setup permissions &amp; Settings.</p>
+          <a class="btn btn-dark full" href="downloads/ADDAM-for-Gamers.apk">Download Android APK</a>
+          <small class="dl-note">Zero watermark · Android 8.0 or newer</small>
+        </article>
+
+        <article class="dl-card">
+          <div class="dl-icon apple-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.98 1.01-3.14-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.9-1.03 3.03 1.1.08 2.21-.54 2.89-1.37z"/></svg>
+          </div>
+          <h3>iPhone</h3>
+          <p><strong>No app needed on your iPhone.</strong> Plug in over USB and mirror, or go wireless with Screen Mirroring already built into iOS — ADDAM on your PC receives it.</p>
+          <a class="btn btn-dark full" href="#help">iPhone USB Guide</a>
+          <small class="dl-note">Requires Apple Devices / iTunes driver on Windows once.</small>
+        </article>
+      </div>
+
+      <div class="sysreq-wrap">
+        <button class="sysreq-toggle" id="btn-sysreq-toggle" type="button" aria-expanded="true">
+          <span>System requirements</span>
+          <span class="chev" id="sysreq-chev">⌃</span>
+        </button>
+
+        <div class="sysreq-panel" id="sysreq-panel">
+          <table class="sysreq-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th>BASIC</th>
+                <th class="rec">RECOMMENDED</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="req-k">PC</td>
+                <td>Windows 10 (version 2004 or newer), 64-bit</td>
+                <td class="rec-val">Windows 11, 64-bit</td>
+              </tr>
+              <tr>
+                <td class="req-k">PC graphics</td>
+                <td>Any graphics card with DirectX 11</td>
+                <td class="rec-val">A dedicated or recent built-in graphics card</td>
+              </tr>
+              <tr>
+                <td class="req-k">Android phone</td>
+                <td>Android 7.0 or newer</td>
+                <td class="rec-val">Android 10 or newer, mid-range or flagship</td>
+              </tr>
+              <tr>
+                <td class="req-k">Android setup</td>
+                <td>Turn on USB debugging once, or use Wi-Fi</td>
+                <td class="rec-val">Android 11+ with internal game audio forwarding</td>
+              </tr>
+              <tr>
+                <td class="req-k">iPhone / iPad</td>
+                <td>Any iPhone or iPad with a working data cable</td>
+                <td class="rec-val">iPhone XR or newer</td>
+              </tr>
+              <tr>
+                <td class="req-k">iPhone quality</td>
+                <td>Basic mirroring</td>
+                <td class="rec-val">Up to 2K at 60 FPS</td>
+              </tr>
+              <tr>
+                <td class="req-k">Android quality</td>
+                <td>Basic mirroring</td>
+                <td class="rec-val">Up to 2K and up to 120 FPS</td>
+              </tr>
+              <tr>
+                <td class="req-k">Connection</td>
+                <td>USB cable, or 2.4 GHz Wi-Fi</td>
+                <td class="rec-val">USB cable, or 5 GHz Wi-Fi near the router</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="sysreq-foot">
+            ADDAM: FOR GAMERS runs on a wide range of devices. Frame rate, latency, and audio quality depend on the capability of your phone and PC. For smooth, low-latency esports mirroring, a wired USB data cable or 5 GHz Wi-Fi near your router is recommended.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OBS STUDIO SECTION -->
+    <section class="container section" id="obs">
+      <div class="center-head">
+        <h2>One-click <span class="blue">OBS Studio</span> ready.</h2>
+        <p>Built for YouTube, Twitch, and esports streamers using Windows.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>OBS WebSocket v5</h3>
+          <p>Turn on OBS → Tools → WebSocket Server Settings (port <code>4455</code>). Click <strong>Add Mirror to Active Scene</strong> inside ADDAM.</p>
+        </article>
+        <article class="card">
+          <h3>Clean Window Capture</h3>
+          <p>Pick <code>ADDAM Output</code> in Window Capture or Game Capture — pure borderless game footage with zero logos.</p>
+        </article>
+        <article class="card">
+          <h3>Spout2 / Virtual Cam</h3>
+          <p>Ready for Spout2 GPU texture sharing (0ms overhead), Virtual Camera for Discord, or NDI for dual-PC setups.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="container section" id="faq">
+      <div class="center-head">
+        <h2>Questions, answered.</h2>
+      </div>
+      <div class="accordion faq-list">
+        <details open>
+          <summary>Is there any watermark or paid subscription?</summary>
+          <p>No. ADDAM: FOR GAMERS is 100% watermark-free and does not lock HD mirroring or OBS output behind a monthly plan.</p>
+        </details>
+        <details>
+          <summary>Do I need to install an app on my iPhone for USB mirroring?</summary>
+          <p>No iOS app is required today. Install Apple Devices (or iTunes) once on Windows, plug in your data cable, tap Trust, and mirror directly.</p>
+        </details>
+        <details>
+          <summary>Can I add the mirrored screen straight into OBS Studio?</summary>
+          <p>Yes! Either use the built-in 1-click OBS WebSocket button inside the Windows app, or capture the borderless <code>ADDAM Output</code> window.</p>
+        </details>
+        <details>
+          <summary>How do I run the files on my Windows PC?</summary>
+          <p>Install Node.js LTS from nodejs.org once, then double-click <code>setup-first-time.bat</code>, followed by <code>start-website.bat</code> or <code>start-windows-app.bat</code>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACT, SUPPORT & 3D GLOSSY SOCIAL MEDIA FOOTER -->
+  <!-- EDIT THESE EMAILS, PHONE NUMBER & SOCIAL LINKS WITH YOUR OWN DETAILS -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="brand">
+          <svg class="logo-3d" width="26" height="22" viewBox="0 0 64 54" fill="none" aria-hidden="true">
+            <path d="M4 6 L30 27 L4 48 Z" fill="#0099FF"/>
+            <path d="M60 6 L34 27 L60 48 Z" fill="#38BDF8"/>
+            <path d="M4 6 L30 27 L17 20 Z" fill="#fff" fill-opacity="0.45"/>
+          </svg>
+          <span>ADDAM <span class="brand-accent">FOR GAMERS</span></span>
+        </div>
+        <p class="footer-tagline">Low-latency wired &amp; wireless mirroring built for mobile esports players and OBS streamers.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact &amp; Support</h4>
+        <ul class="contact-list">
+          <li><span>Support Mail:</span> <a href="mailto:support@addamforgamers.com">support@addamforgamers.com</a></li>
+          <li><span>Business Mail:</span> <a href="mailto:contact@addamforgamers.com">contact@addamforgamers.com</a></li>
+          <li><span>Phone / WhatsApp:</span> <a href="tel:+919876543210">+91 98765 43210</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="social-3d-row">
+          <a class="social-3d s-x" href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a class="social-3d s-ig" href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <a class="social-3d s-yt" href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+          </a>
+          <a class="social-3d s-fb" href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.56-.14-2.86-.14-2.72 0-4.64 1.66-4.64 4.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 ADDAM: FOR GAMERS · First 1 Month FREE · Zero Watermark</span>
+      <span class="mono muted">USB · Wi-Fi · OBS Studio · 2K / 4K</span>
+    </div>
+  </footer>
+
+  <!-- Full Auth Modal (Sign in / Create account / Forgot password) -->
+  <div class="modal-backdrop" id="signin-modal" hidden>
+    <div class="modal-card glossy-card" role="dialog" aria-modal="true" aria-labelledby="signin-title">
+      <button class="modal-close" id="btn-close-signin" type="button" aria-label="Close">×</button>
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" data-auth="login" type="button">Sign in</button>
+        <button class="auth-tab" data-auth="signup" type="button">Create account</button>
+        <button class="auth-tab" data-auth="forgot" type="button">Forgot?</button>
+      </div>
+
+      <h2 id="signin-title">Sign in</h2>
+      <p class="modal-sub" id="auth-sub">First 1 month FREE · Zero watermark for all gamers.</p>
+
+      <form id="signin-form">
+        <label id="auth-name-wrap" hidden>Full Name
+          <input type="text" id="auth-name" placeholder="Your gamer name" />
+        </label>
+        <label>Email
+          <input type="email" id="auth-email" placeholder="you@example.com" required />
+        </label>
+        <label id="auth-pass-wrap">Password
+          <input type="password" id="auth-pass" placeholder="••••••••" />
+        </label>
+        <button class="btn btn-blue full" id="auth-submit-btn" type="submit">Sign in</button>
+      </form>
+
+      <div class="auth-links">
+        <button class="auth-link" id="link-to-signup" type="button">New here? Create an account</button>
+        <button class="auth-link" id="link-to-forgot" type="button">Forgot your password?</button>
+      </div>
+      <p class="modal-foot" id="signin-msg">Month 1 is FREE — no account required to mirror today.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
